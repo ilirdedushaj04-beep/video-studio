@@ -1,0 +1,73 @@
+import React from 'react';
+import {Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, AbsoluteFill} from 'remotion';
+import {Overlay} from '../types';
+import {C, fontFamily, glow} from '../theme';
+import {pop, fadeOut} from './anim';
+
+const src = (s: string) => (s.startsWith('http') ? s : staticFile(s));
+const colorOf = (c?: string) => (c === 'red' ? C.red : c === 'yellow' ? C.yellow : c === 'white' ? C.white : C.green);
+
+const Inner: React.FC<{o: Overlay; dur: number}> = ({o, dur}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const s = pop(f, fps);
+  const op = fadeOut(f, dur);
+  const base: React.CSSProperties = {position: 'absolute', fontFamily, opacity: op};
+  if (o.type === 'broll') return null;
+  if (o.type === 'badge') {
+    const bg = o.color === 'red' ? C.badgeRed : o.color === 'green' ? C.badgeGreen : C.badgeYellow;
+    return <div style={{...base, left: o.x, top: o.y, transform: `scale(${s})`, transformOrigin: 'left center', background: bg,
+      color: o.color === 'yellow' || !o.color ? '#000' : '#fff', fontWeight: 900, fontSize: 26, padding: '4px 10px', borderRadius: 6}}>{o.text}</div>;
+  }
+  if (o.type === 'title')
+    return <div style={{...base, left: o.x, top: o.y, transform: `translateX(${(1 - s) * -40}px)`, opacity: op * s, color: '#fff',
+      fontWeight: 800, fontSize: o.size ?? 48, textShadow: C.shadow}}>{o.text}</div>;
+  if (o.type === 'number') {
+    const p = interpolate(f, [0, 18], [0, 1], {extrapolateRight: 'clamp'});
+    const v = Math.round((o.from ?? o.to) + (o.to - (o.from ?? o.to)) * p);
+    const col = colorOf(o.color);
+    return <div style={{...base, left: o.x, top: o.y, transform: `scale(${s})`, transformOrigin: 'left center', color: col,
+      fontWeight: 900, fontSize: o.size ?? 72, textShadow: glow(col), textDecoration: o.strike ? 'line-through' : undefined, letterSpacing: -2}}>
+      {v.toLocaleString('de-DE')}<span style={{fontSize: (o.size ?? 72) * 0.5}}>{o.suffix ? ' ' + o.suffix : ''}</span></div>;
+  }
+  if (o.type === 'image')
+    return <Img src={src(o.src)} style={{...base, left: o.x, top: o.y, width: o.w, transform: `scale(${s})`,
+      filter: `${o.glow ? `drop-shadow(0 0 22px ${o.glow})` : 'drop-shadow(0 8px 14px rgba(0,0,0,.6))'}${o.dim ? ' grayscale(1) brightness(.6)' : ''}`}} />;
+  if (o.type === 'label')
+    return <div style={{...base, left: o.x, top: o.y, transform: `scale(${s})`, transformOrigin: 'left center', color: o.color ?? '#fff',
+      fontWeight: o.serif ? 400 : 800, fontStyle: o.serif ? 'italic' : undefined, fontFamily: o.serif ? 'Georgia, serif' : fontFamily,
+      fontSize: o.size ?? 28, background: o.pill, padding: o.pill ? '3px 10px' : 0, borderRadius: 6, textShadow: o.pill ? undefined : C.shadow}}>{o.text}</div>;
+  if (o.type === 'arrow') {
+    const p = interpolate(f, [0, 12], [0, 1], {extrapolateRight: 'clamp'});
+    const col = o.color ?? C.yellow;
+    return <svg style={{...base, left: o.x - 20, top: o.y}} width={40} height={o.length + 20}>
+      <line x1={20} y1={0} x2={20} y2={o.length * p} stroke={col} strokeWidth={6} strokeLinecap="round" />
+      {p > 0.9 && <polyline points={`6,${o.length - 14} 20,${o.length} 34,${o.length - 14}`} fill="none" stroke={col} strokeWidth={6} strokeLinecap="round" />}
+    </svg>;
+  }
+  if (o.type === 'cross')
+    return <svg style={{...base, left: o.x, top: o.y, transform: `scale(${s})`}} width={o.size} height={o.size} viewBox="0 0 100 100">
+      <g stroke={C.red} strokeWidth={16} strokeLinecap="round" style={{filter: `drop-shadow(0 0 8px ${C.red})`}}>
+        <line x1={12} y1={12} x2={88} y2={88} /><line x1={88} y1={12} x2={12} y2={88} /></g></svg>;
+  if (o.type === 'checklist')
+    return <div style={{...base, left: o.x, top: o.y}}>
+      <div style={{position: 'absolute', left: -14, top: 0, width: 4, height: o.items.length * 40, background: C.yellow}} />
+      {o.items.map((it, i) => { const si = pop(f, fps, i * 4); return (
+        <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, height: 40, transform: `scale(${si})`, transformOrigin: 'left center'}}>
+          <div style={{width: 28, height: 28, border: `3px solid ${C.yellow}`, borderRadius: 6, color: C.yellow, fontWeight: 900, fontSize: 20, display: 'grid', placeItems: 'center'}}>?</div>
+          <span style={{color: '#fff', fontWeight: 700, fontSize: 22, textShadow: C.shadow}}>{it}</span></div>); })}
+    </div>;
+  return null;
+};
+
+export const Overlays: React.FC<{overlays: Overlay[]}> = ({overlays}) => {
+  const {fps} = useVideoConfig();
+  return <>{overlays.map((o, i) => {
+    const from = Math.round(o.start * fps); const dur = Math.max(1, Math.round((o.end - o.start) * fps));
+    if (o.type === 'broll')
+      return <Sequence key={i} from={from} durationInFrames={dur}><AbsoluteFill>
+        <OffthreadVideo src={src(o.src)} muted trimBefore={Math.round((o.trimBefore ?? 0) * fps)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </AbsoluteFill></Sequence>;
+    return <Sequence key={i} from={from} durationInFrames={dur} layout="none"><Inner o={o} dur={dur} /></Sequence>;
+  })}</>;
+};
