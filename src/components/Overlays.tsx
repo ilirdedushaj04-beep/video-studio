@@ -17,7 +17,7 @@ const Inner: React.FC<{o: Overlay; dur: number}> = ({o, dur}) => {
   if (o.type === 'badge') {
     const bg = o.color === 'red' ? C.badgeRed : o.color === 'green' ? C.badgeGreen : C.badgeYellow;
     return <div style={{...base, left: o.x, top: o.y, transform: `scale(${s})`, transformOrigin: 'left center', background: bg,
-      color: o.color === 'yellow' || !o.color ? '#000' : '#fff', fontWeight: 900, fontSize: 26, padding: '4px 10px', borderRadius: 6}}>{o.text}</div>;
+      color: o.color === 'yellow' || !o.color ? '#000' : '#fff', fontWeight: 900, fontSize: 36, padding: '6px 14px', borderRadius: 8}}>{o.text}</div>;
   }
   if (o.type === 'title')
     return <div style={{...base, left: o.x, top: o.y, transform: `translateX(${(1 - s) * -40}px)`, opacity: op * s, color: '#fff',
@@ -27,7 +27,7 @@ const Inner: React.FC<{o: Overlay; dur: number}> = ({o, dur}) => {
     const v = Math.round((o.from ?? o.to) + (o.to - (o.from ?? o.to)) * p);
     const col = colorOf(o.color);
     return <div style={{...base, left: o.x, top: o.y, transform: `scale(${s})`, transformOrigin: 'left center', color: col,
-      fontWeight: 900, fontSize: o.size ?? 72, textShadow: glow(col), textDecoration: o.strike ? 'line-through' : undefined, letterSpacing: -2}}>
+      fontWeight: 900, fontSize: o.size ?? 72, textShadow: glow(col), textDecoration: o.strike ? `line-through ${C.red} 8px` : undefined, letterSpacing: -2}}>
       {v.toLocaleString('de-DE')}<span style={{fontSize: (o.size ?? 72) * 0.5}}>{o.suffix ? ' ' + o.suffix : ''}</span></div>;
   }
   if (o.type === 'image')
@@ -36,7 +36,7 @@ const Inner: React.FC<{o: Overlay; dur: number}> = ({o, dur}) => {
   if (o.type === 'label')
     return <div style={{...base, left: o.x, top: o.y, transform: `scale(${s})`, transformOrigin: 'left center', color: o.color ?? '#fff',
       fontWeight: o.serif ? 400 : 800, fontStyle: o.serif ? 'italic' : undefined, fontFamily: o.serif ? 'Georgia, serif' : fontFamily,
-      fontSize: o.size ?? 28, background: o.pill, padding: o.pill ? '3px 10px' : 0, borderRadius: 6, textShadow: o.pill ? undefined : C.shadow}}>{o.text}</div>;
+      fontSize: o.size ?? 28, background: o.pill, padding: o.pill ? '3px 10px' : 0, borderRadius: 6, textShadow: o.pill ? undefined : C.shadow, textDecoration: o.strike ? `line-through ${C.red} 5px` : undefined}}>{o.text}</div>;
   if (o.type === 'arrow') {
     const p = interpolate(f, [0, 12], [0, 1], {extrapolateRight: 'clamp'});
     const col = o.color ?? C.yellow;
@@ -51,11 +51,11 @@ const Inner: React.FC<{o: Overlay; dur: number}> = ({o, dur}) => {
         <line x1={12} y1={12} x2={88} y2={88} /><line x1={88} y1={12} x2={12} y2={88} /></g></svg>;
   if (o.type === 'checklist')
     return <div style={{...base, left: o.x, top: o.y}}>
-      <div style={{position: 'absolute', left: -14, top: 0, width: 4, height: o.items.length * 40, background: C.yellow}} />
+      <div style={{position: 'absolute', left: -14, top: 0, width: 4, height: o.items.length * 64, background: C.yellow}} />
       {o.items.map((it, i) => { const si = pop(f, fps, i * 4); return (
-        <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, height: 40, transform: `scale(${si})`, transformOrigin: 'left center'}}>
-          <div style={{width: 28, height: 28, border: `3px solid ${C.yellow}`, borderRadius: 6, color: C.yellow, fontWeight: 900, fontSize: 20, display: 'grid', placeItems: 'center'}}>?</div>
-          <span style={{color: '#fff', fontWeight: 700, fontSize: 22, textShadow: C.shadow}}>{it}</span></div>); })}
+        <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, height: 64, transform: `scale(${si})`, transformOrigin: 'left center'}}>
+          <div style={{width: 44, height: 44, border: `4px solid ${C.yellow}`, borderRadius: 8, color: C.yellow, fontWeight: 900, fontSize: 30, display: 'grid', placeItems: 'center'}}>?</div>
+          <span style={{color: '#fff', fontWeight: 800, fontSize: 40, textShadow: C.shadow}}>{it}</span></div>); })}
     </div>;
   return null;
 };

@@ -1,0 +1,446 @@
+[
+ {
+  "text": "Ich",
+  "start": 0.21,
+  "end": 0.71,
+  "highlight": false
+ },
+ {
+  "text": "zeige",
+  "start": 0.71,
+  "end": 0.99,
+  "highlight": false
+ },
+ {
+  "text": "dir",
+  "start": 0.99,
+  "end": 1.15,
+  "highlight": false
+ },
+ {
+  "text": "jetzt,",
+  "start": 1.15,
+  "end": 1.37,
+  "highlight": false
+ },
+ {
+  "text": "wie",
+  "start": 1.53,
+  "end": 1.63,
+  "highlight": false
+ },
+ {
+  "text": "du",
+  "start": 1.63,
+  "end": 1.75,
+  "highlight": false
+ },
+ {
+  "text": "600",
+  "start": 1.75,
+  "end": 2.97,
+  "highlight": true
+ },
+ {
+  "text": "Kalorien",
+  "start": 2.97,
+  "end": 3.41,
+  "highlight": false
+ },
+ {
+  "text": "sparst",
+  "start": 3.41,
+  "end": 3.89,
+  "highlight": true
+ },
+ {
+  "text": "bei",
+  "start": 3.89,
+  "end": 4.45,
+  "highlight": false
+ },
+ {
+  "text": "Spaghetti",
+  "start": 4.45,
+  "end": 4.83,
+  "highlight": false
+ },
+ {
+  "text": "Bolognese.",
+  "start": 4.83,
+  "end": 5.31,
+  "highlight": true
+ },
+ {
+  "text": "Das",
+  "start": 5.31,
+  "end": 5.75,
+  "highlight": false
+ },
+ {
+  "text": "sind",
+  "start": 5.75,
+  "end": 6.01,
+  "highlight": false
+ },
+ {
+  "text": "1.550",
+  "start": 6.01,
+  "end": 7.79,
+  "highlight": true
+ },
+ {
+  "text": "Kalorien",
+  "start": 7.79,
+  "end": 8.47,
+  "highlight": false
+ },
+ {
+  "text": "Nudeln",
+  "start": 8.47,
+  "end": 9.17,
+  "highlight": false
+ },
+ {
+  "text": "mit",
+  "start": 9.17,
+  "end": 9.29,
+  "highlight": false
+ },
+ {
+  "text": "Spaghetti",
+  "start": 9.29,
+  "end": 9.67,
+  "highlight": false
+ },
+ {
+  "text": "Bolognese,",
+  "start": 9.67,
+  "end": 10.37,
+  "highlight": false
+ },
+ {
+  "text": "Gurken.",
+  "start": 10.57,
+  "end": 11.31,
+  "highlight": false
+ },
+ {
+  "text": "Jetzt",
+  "start": 11.67,
+  "end": 12.11,
+  "highlight": false
+ },
+ {
+  "text": "zeige",
+  "start": 12.11,
+  "end": 12.31,
+  "highlight": false
+ },
+ {
+  "text": "ich",
+  "start": 12.31,
+  "end": 12.39,
+  "highlight": false
+ },
+ {
+  "text": "dir,",
+  "start": 12.39,
+  "end": 12.49,
+  "highlight": false
+ },
+ {
+  "text": "wie",
+  "start": 12.61,
+  "end": 12.63,
+  "highlight": false
+ },
+ {
+  "text": "du",
+  "start": 12.63,
+  "end": 12.69,
+  "highlight": false
+ },
+ {
+  "text": "sparst.",
+  "start": 12.69,
+  "end": 13.15,
+  "highlight": true
+ },
+ {
+  "text": "Also,",
+  "start": 13.39,
+  "end": 13.61,
+  "highlight": false
+ },
+ {
+  "text": "du",
+  "start": 13.65,
+  "end": 13.77,
+  "highlight": false
+ },
+ {
+  "text": "nimmst",
+  "start": 13.77,
+  "end": 13.97,
+  "highlight": false
+ },
+ {
+  "text": "nicht",
+  "start": 13.97,
+  "end": 14.11,
+  "highlight": false
+ },
+ {
+  "text": "100",
+  "start": 14.11,
+  "end": 14.43,
+  "highlight": true
+ },
+ {
+  "text": "Gramm",
+  "start": 14.43,
+  "end": 14.67,
+  "highlight": false
+ },
+ {
+  "text": "Nudeln,",
+  "start": 14.67,
+  "end": 14.95,
+  "highlight": false
+ },
+ {
+  "text": "sondern",
+  "start": 15.09,
+  "end": 15.31,
+  "highlight": false
+ },
+ {
+  "text": "70",
+  "start": 15.31,
+  "end": 15.59,
+  "highlight": true
+ },
+ {
+  "text": "Gramm",
+  "start": 15.59,
+  "end": 15.85,
+  "highlight": false
+ },
+ {
+  "text": "Nudeln.",
+  "start": 15.85,
+  "end": 16.09,
+  "highlight": false
+ },
+ {
+  "text": "Dazu",
+  "start": 16.61,
+  "end": 16.89,
+  "highlight": false
+ },
+ {
+  "text": "nimmst",
+  "start": 16.89,
+  "end": 17.25,
+  "highlight": false
+ },
+ {
+  "text": "du",
+  "start": 17.25,
+  "end": 17.41,
+  "highlight": false
+ },
+ {
+  "text": "nicht",
+  "start": 17.41,
+  "end": 17.91,
+  "highlight": false
+ },
+ {
+  "text": "300",
+  "start": 17.91,
+  "end": 18.53,
+  "highlight": true
+ },
+ {
+  "text": "Gramm",
+  "start": 18.53,
+  "end": 19.91,
+  "highlight": false
+ },
+ {
+  "text": "fettes Hackfleisch,",
+  "start": 19.91,
+  "end": 21.15,
+  "highlight": false
+ },
+ {
+  "text": "sondern",
+  "start": 21.47,
+  "end": 21.93,
+  "highlight": false
+ },
+ {
+  "text": "300",
+  "start": 21.93,
+  "end": 22.55,
+  "highlight": true
+ },
+ {
+  "text": "Gramm",
+  "start": 22.55,
+  "end": 22.93,
+  "highlight": false
+ },
+ {
+  "text": "fettarmes",
+  "start": 22.93,
+  "end": 23.51,
+  "highlight": true
+ },
+ {
+  "text": "Hackfleisch.",
+  "start": 23.51,
+  "end": 23.85,
+  "highlight": true
+ },
+ {
+  "text": "Da",
+  "start": 23.93,
+  "end": 24.01,
+  "highlight": false
+ },
+ {
+  "text": "sparst",
+  "start": 24.01,
+  "end": 24.21,
+  "highlight": true
+ },
+ {
+  "text": "du",
+  "start": 24.21,
+  "end": 24.27,
+  "highlight": false
+ },
+ {
+  "text": "auch",
+  "start": 24.27,
+  "end": 24.37,
+  "highlight": false
+ },
+ {
+  "text": "nochmal",
+  "start": 24.37,
+  "end": 24.49,
+  "highlight": false
+ },
+ {
+  "text": "150",
+  "start": 24.49,
+  "end": 24.95,
+  "highlight": true
+ },
+ {
+  "text": "Kalorien.",
+  "start": 24.95,
+  "end": 25.55,
+  "highlight": false
+ },
+ {
+  "text": "Anschließend",
+  "start": 25.85,
+  "end": 26.39,
+  "highlight": false
+ },
+ {
+  "text": "nimmst",
+  "start": 26.39,
+  "end": 26.57,
+  "highlight": false
+ },
+ {
+  "text": "du",
+  "start": 26.57,
+  "end": 26.63,
+  "highlight": false
+ },
+ {
+  "text": "auch",
+  "start": 26.63,
+  "end": 26.73,
+  "highlight": false
+ },
+ {
+  "text": "eine",
+  "start": 26.73,
+  "end": 26.95,
+  "highlight": false
+ },
+ {
+  "text": "Tomatensauce,",
+  "start": 26.95,
+  "end": 28.01,
+  "highlight": false
+ },
+ {
+  "text": "die",
+  "start": 28.01,
+  "end": 28.13,
+  "highlight": false
+ },
+ {
+  "text": "auch",
+  "start": 28.13,
+  "end": 28.33,
+  "highlight": false
+ },
+ {
+  "text": "50",
+  "start": 28.33,
+  "end": 29.03,
+  "highlight": true
+ },
+ {
+  "text": "Kalorien",
+  "start": 29.03,
+  "end": 29.45,
+  "highlight": false
+ },
+ {
+  "text": "weniger",
+  "start": 29.45,
+  "end": 29.75,
+  "highlight": true
+ },
+ {
+  "text": "hat.",
+  "start": 29.75,
+  "end": 30.01,
+  "highlight": false
+ },
+ {
+  "text": "Bis",
+  "start": 30.21,
+  "end": 30.47,
+  "highlight": false
+ },
+ {
+  "text": "zum",
+  "start": 30.47,
+  "end": 30.55,
+  "highlight": false
+ },
+ {
+  "text": "nächsten",
+  "start": 30.55,
+  "end": 30.55,
+  "highlight": false
+ },
+ {
+  "text": "Mal.",
+  "start": 30.55,
+  "end": 30.55,
+  "highlight": false
+ }
+]
