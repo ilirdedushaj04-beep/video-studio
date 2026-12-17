@@ -3,7 +3,7 @@ import {Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConf
 import {Overlay} from '../types';
 import {C, fontFamily, glow} from '../theme';
 import {pop, fadeOut} from './anim';
-import {Card, Follow, Headline, Person, Quote} from './Premium';
+import {Card, Follow, Headline, Person, Points, Quote} from './Premium';
 
 const src = (s: string) => (s.startsWith('http') ? s : staticFile(s));
 const colorOf = (c?: string) => (c === 'gold' ? C.gold : c === 'red' ? C.red : c === 'yellow' ? C.yellow : c === 'white' ? C.white : C.green);
@@ -20,6 +20,7 @@ const Inner: React.FC<{o: Overlay; dur: number}> = ({o, dur}) => {
   if (o.type === 'card') return <Card o={o} dur={dur} />;
   if (o.type === 'person') return <Person o={o} dur={dur} />;
   if (o.type === 'follow') return <Follow o={o} dur={dur} />;
+  if (o.type === 'points') return <Points o={o} dur={dur} />;
   if (o.type === 'badge') {
     const bg = o.color === 'red' ? C.badgeRed : o.color === 'green' ? C.badgeGreen : C.badgeYellow;
     return <div style={{...base, left: o.x, top: o.y, transform: `scale(${s})`, transformOrigin: 'left center', background: bg,

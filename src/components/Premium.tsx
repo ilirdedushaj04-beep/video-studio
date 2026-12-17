@@ -110,3 +110,23 @@ export const Follow: React.FC<P<'follow'>> = ({o, dur}) => {
     </div>
   </div>;
 };
+
+// Result list: gold check circles, each line pops in at its own time (seconds from the overlay start, absolute "at" in project time).
+export const Points: React.FC<P<'points'>> = ({o, dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const size = o.size ?? 54; const h = fadeOut(f, dur);
+  const hs = spring({frame: f, fps, config: {damping: 18}});
+  return <div style={{position: 'absolute', left: o.x ?? 90, top: o.y ?? 260, opacity: h, fontFamily: sans}}>
+    <div style={{position: 'absolute', inset: '-60px -80px', background: plate, zIndex: -1}} />
+    {o.header && <div style={{fontWeight: 800, fontSize: 24, letterSpacing: 5, color: C.gold, marginBottom: 22, opacity: hs}}>{o.header.toUpperCase()}</div>}
+    {o.items.map((it, i) => {
+      const s = spring({frame: f - Math.round((it.at - o.start) * fps), fps, config: {damping: 14, stiffness: 160, mass: 0.6}});
+      return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 24, marginBottom: 26, opacity: Math.min(1, s * 1.4), transform: `translateX(${(1 - s) * -60}px)`}}>
+        <svg width={size} height={size} viewBox="0 0 40 40" style={{flexShrink: 0, transform: `scale(${s})`, filter: `drop-shadow(0 0 10px ${C.gold}88)`}}>
+          <circle cx={20} cy={20} r={19} fill={C.gold} />
+          <polyline points="11,21 17.5,27.5 29,14" fill="none" stroke="#1a1408" strokeWidth={4.2} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <span style={{fontWeight: 800, fontSize: size, color: C.white, letterSpacing: -1, textShadow: '0 3px 14px rgba(0,0,0,.75)'}}>{it.text}</span>
+      </div>;
+    })}
+  </div>;
+};

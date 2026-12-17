@@ -46,6 +46,7 @@ Rich text: `*word*` = gold, `\n` = line break. Put `\u00a0` before a trailing "�
 - `quote` {text, y?=1290, size?=74} - serif italic „…" (marks added automatically) under the card, key words `*gold*`. One quote per sentence the client says.
 - `number` with `color: "white", suffixColor: "gold", center: true, noGlow: true, size: 150` - big weight on the card ("117 kg").
 - `person` {src, name, info?, sub?, x, y, size?=190} - round avatar with gold ring, "ANDRE **48**", spaced "UNTERNEHMER". Show on the word that names the person.
+- `points` {items: [{text, at}], header?, x?=90, y?=260, size?=54} - result list with gold check circles; each line pops in at `at` (project seconds) as it is said. Prefer this over a photo card for spoken results.
 - `follow` {handle, sub?, avatar?, y?=1440, clickAt?=0.9} - profile pill, a cursor clicks "Folgen" -> "Gefolgt ✓" (CTA mid-reel or at the end).
 - `broll` now also takes `audio: true` (mutes the speaker meanwhile).
 
