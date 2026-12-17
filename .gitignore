@@ -4,3 +4,5 @@ public/*.mp4
 *.wav
 public/_demo/
 public/ilir/
+projects/r2.json
+projects/r2_words.json

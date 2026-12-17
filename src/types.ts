@@ -5,7 +5,7 @@ type T = {start: number; end: number};
 export type Overlay =
   | ({type: 'badge'; text: string; color?: 'yellow' | 'red' | 'green'; x: number; y: number} & T)
   | ({type: 'title'; text: string; x: number; y: number; size?: number} & T)
-  | ({type: 'number'; from?: number; to: number; suffix?: string; color?: 'green' | 'red' | 'yellow' | 'white' | 'gold'; suffixColor?: 'gold' | 'white'; x: number; y: number; size?: number; strike?: boolean; center?: boolean; noGlow?: boolean} & T)
+  | ({type: 'number'; from?: number; to: number; suffix?: string; color?: 'green' | 'red' | 'yellow' | 'white' | 'gold'; suffixColor?: 'gold' | 'white'; x: number; y: number; size?: number; strike?: boolean; center?: boolean; noGlow?: boolean; decimals?: number} & T)
   | ({type: 'image'; src: string; x: number; y: number; w: number; glow?: string; dim?: boolean} & T)
   | ({type: 'label'; text: string; x: number; y: number; size?: number; color?: string; pill?: string; serif?: boolean; strike?: boolean; strikeAt?: number} & T)
   | ({type: 'arrow'; x: number; y: number; length: number; color?: string} & T)

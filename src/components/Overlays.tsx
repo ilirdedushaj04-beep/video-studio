@@ -30,12 +30,12 @@ const Inner: React.FC<{o: Overlay; dur: number}> = ({o, dur}) => {
       fontWeight: 800, fontSize: o.size ?? 48, textShadow: C.shadow}}>{o.text}</div>;
   if (o.type === 'number') {
     const p = interpolate(f, [0, 18], [0, 1], {extrapolateRight: 'clamp'});
-    const v = Math.round((o.from ?? o.to) + (o.to - (o.from ?? o.to)) * p);
+    const dec = o.decimals ?? 0; const v = +((o.from ?? o.to) + (o.to - (o.from ?? o.to)) * p).toFixed(dec);
     const col = colorOf(o.color);
     const pos: React.CSSProperties = o.center ? {left: 0, width: 1080, textAlign: 'center', transformOrigin: 'center'} : {left: o.x, transformOrigin: 'left center'};
     return <div style={{...base, ...pos, top: o.y, transform: `scale(${s})`, color: col,
       fontWeight: 900, fontSize: o.size ?? 72, textShadow: o.noGlow ? '0 6px 24px rgba(0,0,0,.6)' : glow(col), textDecoration: o.strike ? `line-through ${C.red} 8px` : undefined, letterSpacing: -2}}>
-      {v.toLocaleString('de-DE')}<span style={{fontSize: (o.size ?? 72) * 0.4, color: o.suffixColor ? colorOf(o.suffixColor) : undefined, letterSpacing: 0}}>{o.suffix ? ' ' + o.suffix : ''}</span></div>;
+      {v.toLocaleString('de-DE', {minimumFractionDigits: dec, maximumFractionDigits: dec})}<span style={{fontSize: (o.size ?? 72) * 0.4, color: o.suffixColor ? colorOf(o.suffixColor) : undefined, letterSpacing: 0}}>{o.suffix ? ' ' + o.suffix : ''}</span></div>;
   }
   if (o.type === 'image')
     return <Img src={src(o.src)} style={{...base, left: o.x, top: o.y, width: o.w, transform: `scale(${s})`,

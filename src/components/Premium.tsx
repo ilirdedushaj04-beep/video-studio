@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring} from 'remotion';
 import {Overlay} from '../types';
-import {C, sans, serif, softGlow} from '../theme';
+import {C, sans, serif, softGlow, plate} from '../theme';
 import {pop, fadeOut} from './anim';
 
 const src = (s: string) => (s.startsWith('http') ? s : staticFile(s));
@@ -35,7 +35,7 @@ export const Quote: React.FC<P<'quote'>> = ({o, dur}) => {
   const s = spring({frame: f, fps, config: {damping: 20, stiffness: 120}});
   const text = o.noMarks || /^[„"]/.test(o.text) ? o.text : `„${o.text}“`;
   return <AbsoluteFill style={{top: o.y ?? 1290, height: 'auto', alignItems: 'center', padding: '0 110px', opacity: fadeOut(f, dur) * s}}>
-    <div style={{fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: o.size ?? 74, lineHeight: 1.05, color: C.white,
+    <div style={{background: plate, padding: '40px 70px', fontFamily: serif, fontStyle: 'italic', fontWeight: 400, fontSize: o.size ?? 74, lineHeight: 1.05, color: C.white,
       textAlign: 'center', textShadow: '0 2px 14px rgba(0,0,0,.8)', transform: `translateY(${(1 - s) * 24}px)`}}>
       {rich(text, {color: C.gold, textShadow: softGlow(C.gold)})}
     </div>

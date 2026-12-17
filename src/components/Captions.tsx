@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Word} from '../types';
-import {C, fontFamily, sans, serif, softGlow} from '../theme';
+import {C, fontFamily, sans, serif, softGlow, plate} from '../theme';
 import {pop} from './anim';
 
 // Groups words into short chunks (max 2 words / ~16 chars) shown centered, word-pop style.
@@ -44,7 +44,7 @@ export const Captions: React.FC<Props> = ({words, y = 0.47, center, variant = 'c
 // Premium: white Inter 800, small & calm; highlighted words switch to gold serif italic (bigger) with a soft glow.
 const Premium: React.FC<{g: Word[]; s: number; top: number}> = ({g, s, top}) => (
   <AbsoluteFill style={{alignItems: 'center', top, height: 'auto', padding: '0 120px'}}>
-    <div style={{fontFamily: sans, fontWeight: 800, fontSize: 60, lineHeight: 1.05, textAlign: 'center', color: C.white, letterSpacing: -1.5,
+    <div style={{background: plate, padding: '40px 90px', fontFamily: sans, fontWeight: 800, fontSize: 60, lineHeight: 1.05, textAlign: 'center', color: C.white, letterSpacing: -1.5,
       textShadow: '0 0 8px rgba(0,0,0,.55), 0 3px 14px rgba(0,0,0,.6)', opacity: Math.min(1, s * 1.5), transform: `scale(${0.9 + 0.1 * s})`}}>
       {g.map((w, i) => {
         const gold = w.serif || w.highlight;

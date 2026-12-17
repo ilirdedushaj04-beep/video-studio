@@ -15,4 +15,6 @@ export const C = {
   shadow: '0 4px 14px rgba(0,0,0,.65)',
 };
 export const glow = (c: string) => `0 0 18px ${c}, 0 0 36px ${c}99, 0 4px 10px rgba(0,0,0,.6)`;
-export const softGlow = (c: string) => `0 0 10px ${c}88, 0 2px 8px rgba(0,0,0,.7)`;
+export const softGlow = (c: string) => `0 0 10px ${c}66, 0 0 3px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.85)`;
+// soft dark plate behind text so gold/white stays readable on bright footage
+export const plate = 'radial-gradient(ellipse at center, rgba(0,0,0,.5) 0%, rgba(0,0,0,.28) 45%, transparent 72%)';
