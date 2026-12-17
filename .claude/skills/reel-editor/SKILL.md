@@ -24,7 +24,7 @@ Two looks are built in - pick one per reel (or ask the user):
    B-roll clips go in `public/` as well.
 6. **Write `projects/<name>.json`**: `{video, durationInSeconds, words, overlays, zoomPunches, captionY}`.
    Time overlays to the word timestamps: an overlay appears on the word that names it.
-7. **Render**: `scripts/render.sh projects/<name>.json out/<name>.mp4`. Check 3-4 frames as a tile before handing over.
+7. **Render**: `scripts/render.sh projects/<name>.json out/<name>.mp4 [Reel|Transformation]`. Check 3-4 frames as a tile before handing over.
 
 ## Overlay types (`src/types.ts`; x/y in px on 1080x1920; times in seconds)
 - `badge` {text, color yellow|red|green} - e.g. "SCHRITT 1 / 5", "VORHER", "NACHHER", "DAS ZIEL"
@@ -58,6 +58,17 @@ Rich text: `*word*` = gold, `\n` = line break. Put `\u00a0` before a trailing "�
 - Client clips: prep them with `scripts/prep_video.sh` too; trim with `trimBefore`; transcribe them separately for the quote text.
 - Zoom punches every 5-10 s on the speaker parts; no punches while a card is up.
 - Test the whole look: `scripts/make_demo_assets.sh && scripts/render.sh projects/demo_premium.json out/demo_premium.mp4`.
+
+## Transformation reel (photos only, no talking head) - `src/Transformation.tsx`
+For client before/after posts in the user's story design (white background, red = before, green = after, ✕/✓ bullet lists, handle at the bottom).
+Props JSON `{handle, music?, scenes: [...]}`; each scene has `dur` (s); scenes whip in from the right. Titles: `*word*` = accent colour, `\n` = new line, long titles auto-shrink.
+- `hook` {kicker, title, before, after} - both photos side by side with VORHER / JETZT.
+- `card` {tone red|green, kicker, title, photo, tag ("VOR 1 MONAT" / "JETZT"), points[], focus?} - bullets pop in one by one.
+- `compare` {kicker, title, before, after} - slider wipes from before to after.
+- `cta` {title, sub, photo?} - pulsing handle button.
+Photos: if the user sends finished story graphics, crop the photo out of the card (1080x1920 story: box ≈ 236,380 → 844,1190); fix phone photos with `ImageOps.exif_transpose`.
+Client photos go in `public/<client>/` and stay out of git (privacy). Render: `scripts/render.sh projects/x.json out/x.mp4 Transformation`.
+Example: `projects/ilir_transformation.json`. No music is rendered by default - the user adds a trending sound in Instagram.
 
 ## Style rules (classic, from the first reference)
 - Hook in first 2 s: final result + big number (e.g. dish image + "620 kcal" green) and a checklist teaser.

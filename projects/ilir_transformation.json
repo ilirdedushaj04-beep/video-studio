@@ -1,0 +1,10 @@
+{"handle": "@coachilir",
+"scenes": [
+ {"kind": "hook", "dur": 3.2, "kicker": "KUNDENTRANSFORMATION", "title": "*1 MONAT.*\nSO VIEL GEHT.", "before": "ilir/before_back.jpg", "after": "ilir/after_back.jpg"},
+ {"kind": "card", "dur": 6.0, "tone": "red", "kicker": "KUNDENTRANSFORMATION", "title": "DIE *AUSGANGSLAGE*.", "photo": "ilir/before_back.jpg", "tag": "VOR 1 MONAT",
+  "points": ["Schmaler Rücken, kaum Breite in den Schultern", "Wenig Muskelmasse an Armen & Rücken", "Training ohne klaren Plan und Struktur", "Kaum sichtbare V-Form", "Fehlende Ergebnisse trotz Einsatz"]},
+ {"kind": "card", "dur": 6.0, "tone": "green", "kicker": "KUNDENTRANSFORMATION", "title": "*BREITER.* STÄRKER. *FITTER.*", "photo": "ilir/after_back.jpg", "tag": "JETZT",
+  "points": ["Deutlich breiterer Rücken in nur 1 Monat", "Mehr Masse an Schultern & Armen", "Sichtbare V-Form und Definition", "Struktur durch individuellen Plan", "Spürbar stärker geworden Woche für Woche"]},
+ {"kind": "compare", "dur": 4.6, "kicker": "DER VERGLEICH", "title": "VORHER *→* JETZT", "before": "ilir/before_back.jpg", "after": "ilir/after_back.jpg"},
+ {"kind": "cta", "dur": 3.8, "title": "DU WILLST DAS *AUCH?*", "sub": "Schreib mir eine Nachricht", "photo": "ilir/after_front.jpg"}
+]}
