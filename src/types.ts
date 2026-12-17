@@ -18,7 +18,7 @@ export type Overlay =
   | ({type: 'card'; src: string; header?: string; tag?: string; x?: number; y?: number; w?: number; h?: number; audio?: boolean; trimBefore?: number; dim?: number; hideCaptions?: boolean} & T)
   | ({type: 'person'; src: string; name: string; info?: string; sub?: string; x: number; y: number; size?: number} & T)
   | ({type: 'points'; items: {text: string; at: number}[]; header?: string; x?: number; y?: number; size?: number} & T)
-  | ({type: 'follow'; handle: string; sub?: string; avatar?: string; y?: number; clickAt?: number} & T);
+  | ({type: 'follow'; handle: string; sub?: string; avatar?: string; avatarFull?: boolean; y?: number; clickAt?: number} & T);
 export type ReelProps = {
   video: string; words: Word[]; overlays: Overlay[]; durationInSeconds: number;
   captionY?: number; captionCenter?: boolean; captionStyle?: 'classic' | 'premium';

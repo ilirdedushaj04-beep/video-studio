@@ -93,10 +93,11 @@ export const Follow: React.FC<P<'follow'>> = ({o, dur}) => {
   const click = Math.round((o.clickAt ?? 0.9) * fps);
   const cur = interpolate(f, [click - 14, click - 2], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const press = f >= click && f < click + 4 ? 0.9 : 1; const done = f >= click;
-  return <div style={{position: 'absolute', left: 40, top: o.y ?? 1440, width: 900, height: 140, borderRadius: 26, background: 'rgba(18,18,20,.92)',
+  return <div style={{position: 'absolute', left: 40, top: o.y ?? 1440, width: 900, height: o.avatarFull ? 186 : 140, borderRadius: 26, background: 'rgba(18,18,20,.92)',
     border: '1px solid rgba(255,255,255,.12)', display: 'flex', alignItems: 'center', padding: '0 28px', gap: 22, fontFamily: sans,
     opacity: fadeOut(f, dur) * s, transform: `translateY(${(1 - s) * 60}px)`, boxShadow: '0 20px 50px rgba(0,0,0,.5)'}}>
-    {o.avatar ? <Img src={src(o.avatar)} style={{width: 84, height: 84, borderRadius: '50%', objectFit: 'cover'}} />
+    {o.avatar && o.avatarFull ? <Img src={src(o.avatar)} style={{height: 156, width: 94, borderRadius: 12, objectFit: 'cover', border: `2px solid ${C.gold}`, flexShrink: 0}} />
+      : o.avatar ? <Img src={src(o.avatar)} style={{width: 84, height: 84, borderRadius: '50%', objectFit: 'cover'}} />
       : <div style={{width: 84, height: 84, borderRadius: '50%', background: C.gold}} />}
     <div style={{flex: 1, minWidth: 0}}>
       <div style={{color: C.white, fontWeight: 800, fontSize: 36}}>{o.handle} <span style={{display: 'inline-grid', placeItems: 'center', width: 30, height: 30,
